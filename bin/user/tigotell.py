@@ -149,7 +149,7 @@ class TigoTellDriver(weewx.drivers.AbstractDevice):
             label = panel['pv_node_id']
             for field in OBS_FIELDS:
                 if field in panel:
-                    pkt['%s_%s' % (label, field)] = float(panel[field])
+                    pkt['p%s_%s' % (label, field)] = float(panel[field])
         pkt['total_frames'] = obj['stats']['total_frames']
         pkt['crc_errors'] = obj['stats']['crc_errors']
         pkt['power_count'] = obj['stats']['power_count']
