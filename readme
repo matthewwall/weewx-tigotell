@@ -1,4 +1,4 @@
-weewx-tigo
+weewx-tigotell
 Copyright 2026 Matthew Wall
 Distributed under terms of the GPLv3
 
@@ -20,6 +20,10 @@ device, as well as the wiring diagram for connecting the Waveshare device to
 the Tigo CCA.
 
   https://github.com/gongloo/TigoTell
+
+The driver supports up to 50 solar panels.  If you have more than 50 panel
+optimizers, modify MAX_PANELS in tigotell.py before the database is created
+(which happens the first time you run weewx with the tigo schema).
 
 
 ===============================================================================
@@ -49,11 +53,3 @@ weectl station reconfigure --driver=user.tigotell
 4) start weewx
 
 sudo systemctl start weewx
-
-
-===============================================================================
-panel support
-
-The driver supports up to 50 solar panels.  If you have more than 50 panel
-optimizers, modify MAX_PANELS in tigotell.py before the database is created
-(which happens the first time you run weewx with the tigo schema).

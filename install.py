@@ -6,7 +6,7 @@ from io import StringIO
 import configobj
 from weecfg.extension import ExtensionInstaller
 
-TIGOTELL_DEFAULTS = u"""
+CFG_DEFAULTS = u"""
 [TigoTell]
     driver = user.tigotell
 
@@ -18,7 +18,7 @@ TIGOTELL_DEFAULTS = u"""
         database = tigo_sqlite
         table_name = archive
         manager = weewx.manager.DaySummaryManager
-        schema = user.tigo.schema
+        schema = user.tigotell.schema
 
 [Databases]
     [[tigo_sqlite]]
@@ -26,7 +26,7 @@ TIGOTELL_DEFAULTS = u"""
         database_type = SQLite
 """
 
-defaults_dict = configobj.ConfigObj(StringIO(TIGO_DEFAULTS), encoding='utf-8')
+defaults_dict = configobj.ConfigObj(StringIO(CFG_DEFAULTS), encoding='utf-8')
 
 def loader():
     return TigoTellInstaller()
