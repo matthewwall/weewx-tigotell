@@ -10,7 +10,9 @@ import datetime
 import os
 import time
 import urllib
+import urllib.error
 import urllib.request
+import http.client
 
 try:
     import cjson as json
@@ -44,7 +46,7 @@ def logerr(msg):
 #    print(msg)
 
 DRIVER_NAME = 'TigoTell'
-DRIVER_VERSION = '0.1'
+DRIVER_VERSION = '0.2'
 
 def loader(config_dict, _):
     return TigoTellDriver(**config_dict[DRIVER_NAME])
@@ -130,7 +132,7 @@ class TigoTellDriver(weewx.drivers.AbstractDevice):
     def download_json(self, server_url):
         try:
             return urllib.request.urlopen(self.server_url).read()
-        except urllib.request.URLError as e:
+        except (urllib.request.URLError, urllib.error.HTTPError, http.client.IncompleteRead) as e:
             logerr("get data failed: %s" % e)
         return None
 

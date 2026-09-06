@@ -34,7 +34,7 @@ def loader():
 class TigoTellInstaller(ExtensionInstaller):
     def __init__(self):
         super(TigoTellInstaller, self).__init__(
-            version="0.1",
+            version="0.2",
             name='tigo',
             description='Capture data from Tigo optimizers using TigoTell',
             author="Matthew Wall",
